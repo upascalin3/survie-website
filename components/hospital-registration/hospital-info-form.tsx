@@ -100,8 +100,9 @@ export function HospitalInfoForm({ onNext }: HospitalInfoFormProps) {
 
       autocompleteRef.current = new window.google.maps.places.Autocomplete(input);
 
-      autocompleteRef.current.addListener("place_changed", () => {
-        const place = autocompleteRef.current?.getPlace();
+      const autocomplete = autocompleteRef.current;
+      autocomplete?.addListener("place_changed", () => {
+        const place = autocomplete?.getPlace();
 
         if (place?.geometry && place.geometry.location) {
           const location = place.geometry.location;
@@ -133,7 +134,7 @@ export function HospitalInfoForm({ onNext }: HospitalInfoFormProps) {
         }
       });
 
-      mapInstance.current.addListener("click", (e: google.maps.MapMouseEvent) => {
+      mapInstance.current?.addListener("click", (e: google.maps.MapMouseEvent) => {
         if (e.latLng) {
           const lat = e.latLng.lat();
           const lng = e.latLng.lng();

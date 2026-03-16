@@ -47,13 +47,15 @@ export const registerHospital = async (
   // Append all form fields
   Object.entries(data).forEach(([key, value]) => {
     if (key === "insuranceAccepted") {
-      Object.entries(value).forEach(([insurance, checked]) => {
-        formData.append(insurance, checked.toString());
+      const insuranceData = value as Record<string, boolean>;
+      Object.entries(insuranceData).forEach(([insurance, checked]) => {
+        formData.append(insurance, String(checked));
       });
     } else if (key === "customInsurances") {
-      formData.append(key, value.join(","));
+      const custom = value as string[];
+      formData.append(key, custom.join(","));
     } else {
-      formData.append(key, value?.toString() ?? "");
+      formData.append(key, value !== null && value !== undefined ? String(value) : "");
     }
   });
 

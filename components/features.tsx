@@ -386,7 +386,7 @@ export function Features() {
                 const ox = col * 46 + (row % 2 === 0 ? 0 : 23)
                 const oy = row * 40
                 const cx2 = ox + 20, cy2 = oy + 20
-                return <polygon key={`${row}-${col}`} points={`${cx2},${oy} ${cx2+18},${oy+10} ${cx2+18},${oy+30} ${cx2},${oy+40} ${cx2-18},${oy+30} ${cx2-18},${oy+10}`} stroke="#0cbcdc" strokeWidth="1" fill="none"/>
+                return <polygon key={`${row}-${col}`} points={`${cx2},${cy2} ${cx2+18},${cy2+10} ${cx2+18},${cy2+30} ${cx2},${cy2+40} ${cx2-18},${cy2+30} ${cx2-18},${cy2+10}`} stroke="#0cbcdc" strokeWidth="1" fill="none"/>
               })
             )}
           </svg>

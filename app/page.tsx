@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { Stats } from "@/components/stats"
 import { About } from "@/components/about"
 import { Features } from "@/components/features"
 import { HowItWorks } from "@/components/how-it-works"

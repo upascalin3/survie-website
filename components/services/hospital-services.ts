@@ -7,7 +7,12 @@ export async function registerHospital(data: any, files: File[]) {
   // Log form data
   console.log("Form data to send:", data);
   for (const [key, value] of Object.entries(data)) {
-    const formattedValue = typeof value === 'object' ? JSON.stringify(value) : value;
+    const formattedValue =
+      value === undefined || value === null
+        ? ''
+        : typeof value === 'object'
+        ? JSON.stringify(value)
+        : String(value);
     formData.append(key, formattedValue);
     console.log(`Appending to FormData: ${key} = ${formattedValue}`);
   }

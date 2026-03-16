@@ -44,11 +44,11 @@ interface MinistryFormData {
 
 export default function RegisterHospital() {
   const [step, setStep] = useState(1);
-  const [hospitalData, setHospitalData] = useState<HospitalFormData | null>(null);
-  const [mainUserData, setMainUserData] = useState<UserFormData | null>(null);
-  const [ministryData, setMinistryData] = useState<MinistryFormData | null>(null);
-  const [hospitalFiles, setHospitalFiles] = useState<File[]>([]);
-  const [ministryFiles, setMinistryFiles] = useState<File[]>([]);
+  const [, setHospitalData] = useState<HospitalFormData | null>(null);
+  const [, setMainUserData] = useState<UserFormData | null>(null);
+  const [, setMinistryData] = useState<MinistryFormData | null>(null);
+  const [, setHospitalFiles] = useState<File[]>([]);
+  const [, setMinistryFiles] = useState<File[]>([]);
   const [registrationComplete, setRegistrationComplete] = useState(false);
   const [registrationError, setRegistrationError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
